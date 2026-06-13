@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme de détection de phishing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🛡️ Plateforme distribuée de détection de phishing</h1>
+  <div id="user-bar" class="hidden">
+    <span id="user-info"></span>
+    <span id="health-info"></span>
+    <button id="btn-logout">Déconnexion</button>
+  </div>
+</header>
+
+<main>
+  <!-- ÉCRAN DE CONNEXION -->
+  <section id="login-screen" class="card">
+    <h2>Connexion</h2>
+    <form id="login-form">
+      <label>Identifiant
+        <input type="text" id="login-username" required autocomplete="username">
+      </label>
+      <label>Mot de passe
+        <input type="password" id="login-password" required autocomplete="current-password">
+      </label>
+      <button type="submit">Se connecter</button>
+    </form>
+    <p id="login-error" class="error hidden"></p>
+    <p class="hint">Comptes de démonstration : <code>admin / Admin123!</code> (administrateur) — <code>analyste1 / Analyste123!</code> (analyste)</p>
+  </section>
+
+  <!-- APPLICATION PRINCIPALE -->
+  <div id="app" class="hidden">
+    <nav id="tabs">
+      <button class="tab-btn active" data-tab="submit">Soumettre un e-mail</button>
+      <button class="tab-btn" data-tab="reports">Signalements</button>
+      <button class="tab-btn admin-only hidden" data-tab="audit">Logs d'audit (admin)</button>
+    </nav>
+
+    <!-- ONGLET SOUMISSION -->
+    <section id="tab-submit" class="tab-content card">
+      <h2>Soumettre un e-mail suspect</h2>
+      <form id="submit-form">
+        <label>Adresse de l'expéditeur déclaré
+          <input type="text" id="f-expediteur" placeholder="ex: support@banque-secure.tk" required maxlength="256">
+        </label>
+        <label>Objet de l'e-mail
+          <input type="text" id="f-objet" placeholder="ex: Action urgente requise sur votre compte" required maxlength="256">
+        </label>
+        <label>Contenu / extrait du message
+          <textarea id="f-contenu" rows="6" placeholder="Collez ici le texte de l'e-mail suspect..." required maxlength="10000"></textarea>
+        </label>
+        <label>URLs détectées (une par ligne)
+          <textarea id="f-urls" rows="3" placeholder="http://exemple-suspect.tk/verification&#10;https://exemple.com/login"></textarea>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="f-piece-jointe">
+          L'e-mail contient une pièce jointe annoncée
+        </label>
+        <button type="submit">Analyser le signalement</button>
+      </form>
+      <div id="submit-result" class="result hidden"></div>
+    </section>
+
+    <!-- ONGLET SIGNALEMENTS -->
+    <section id="tab-reports" class="tab-content card hidden">
+      <h2>Signalements</h2>
+      <form id="search-form" class="search-form">
+        <input type="text" id="s-expediteur" placeholder="Filtrer par expéditeur">
+        <select id="s-score">
+          <option value="">Tous les niveaux</option>
+          <option value="faible">Faible</option>
+          <option value="moyen">Moyen</option>
+          <option value="élevé">Élevé</option>
+        </select>
+        <input type="text" id="s-motcle" placeholder="Mot-clé (objet/contenu)">
+        <button type="submit">Rechercher</button>
+      </form>
+      <div id="reports-table-wrap">
+        <table id="reports-table">
+          <thead>
+            <tr><th>ID</th><th>Date</th><th>Expéditeur</th><th>Objet</th><th>Score</th><th>Soumis par</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="report-detail" class="report-detail hidden"></div>
+    </section>
+
+    <!-- ONGLET AUDIT -->
+    <section id="tab-audit" class="tab-content card hidden">
+      <h2>Logs d'audit (accès administrateur uniquement)</h2>
+      <button id="btn-refresh-logs">Actualiser</button>
+      <table id="audit-table">
+        <thead>
+          <tr><th>ID</th><th>Horodatage (UTC)</th><th>Utilisateur</th><th>Action</th><th>Détails</th><th>Statut</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="audit-error" class="error hidden"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Projet de fin de semestre — Applications réparties et cybersécurité — Plateforme de détection de phishing</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
